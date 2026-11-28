@@ -1,14 +1,30 @@
+from __future__ import annotations
+
 import math
 
-from abc import ABC
+from abc import ABC, abstractmethod
 from pyray import *
+
+def is_moving() -> bool:
+    return (is_key_down(KeyboardKey.KEY_A) or is_key_down(KeyboardKey.KEY_D))
+
+def is_sneaking() -> bool:
+    return (is_moving() and is_key_down(KeyboardKey.KEY_LEFT_SHIFT))
+
+def is_sprinting() -> bool:
+    return (is_moving() and is_key_down(KeyboardKey.KEY_LEFT_CONTROL))
+
 
 class PlayerState(ABC):
     recWidthModifier: float
     recHeightModifier: float
     spriteCycleCount: int
     velocityModifer: float
+    title: str
 
+    @abstractmethod
+    def getNextState(self) -> PlayerState:
+        pass
 
 class IdleState(PlayerState):
     def __init__(self) -> None:
@@ -18,6 +34,14 @@ class IdleState(PlayerState):
 
         self.spriteCycleCount = 0
         self.velocityModifer = 0.0
+
+        self.title = "Idle"
+
+    def getNextState(self) -> PlayerState:
+        if (is_moving()):
+            return WalkingState()
+        else:
+            return self
     
 class WalkingState(PlayerState):
     def __init__(self) -> None:
@@ -28,6 +52,17 @@ class WalkingState(PlayerState):
         self.spriteCycleCount = 0
         self.velocityModifer = 1.0
 
+        self.title = "Walking"
+
+    def getNextState(self) -> PlayerState:
+        if (not is_moving()):
+            return IdleState()
+        if (is_sneaking()):
+            return SneakingState()
+        if (is_sprinting()):
+            return SprintingState()
+        return self
+
 class SprintingState(PlayerState):
     def __init__(self) -> None:
         super().__init__()
@@ -36,6 +71,17 @@ class SprintingState(PlayerState):
 
         self.spriteCycleCount = 0
         self.velocityModifer = 1.5
+
+        self.title = "Sprinting"
+
+    def getNextState(self) -> PlayerState:
+        if (not is_moving()):
+            return IdleState()
+        if (is_sprinting()):
+            return self
+        if (is_sneaking()):
+            return SneakingState()
+        return WalkingState()
 
 class SneakingState(PlayerState):
     def __init__(self) -> None:
@@ -46,33 +92,40 @@ class SneakingState(PlayerState):
         self.spriteCycleCount = 0
         self.velocityModifer = 0.25
 
+        self.title = "Sneaking"
+
+    def getNextState(self) -> PlayerState:
+        if (not is_moving()):
+            return IdleState()
+        if (is_sneaking()):
+            return self
+        if (is_sprinting()):
+            return SprintingState()
+        return WalkingState()
+
 class Player:
     def __init__(self) -> None:
-        self.states = enumerate(
-            [IdleState,
-            WalkingState,
-            SprintingState,
-            SneakingState],
-            0
-        )
-        self.currentState = self.states
+        self.state = IdleState()
 
         self.xPos = 400
         self.xVel = 0.0
         self.yPos = 280
         self.yVel = 0.0
 
-        baseWidth = 40
-        baseHeight = 40
+        self.baseWidth = 40
+        self.baseHeight = 40
 
-        self.sprite = Rectangle(self.xPos, self.yPos, baseWidth, baseHeight)
+        self.sprite = Rectangle(self.xPos, self.yPos, self.baseWidth, self.baseHeight)
+
 
     def update(self):
         # Get Keyboard Inputs
-        if (is_key_down(KeyboardKey.KEY_D)): self.xVel = 100.0
-        elif (is_key_down(KeyboardKey.KEY_A)): self.xVel = -100.0
+        self.state = self.state.getNextState()
+        if (is_key_down(KeyboardKey.KEY_D)): self.xVel = 100.0 * self.state.velocityModifer
+        elif (is_key_down(KeyboardKey.KEY_A)): self.xVel = -100.0 * self.state.velocityModifer
         if (is_key_down(KeyboardKey.KEY_SPACE) and self.yVel == 0.0): self.yVel = -100.0
 
+        
         # Update Position from new velocity
         self.xPos += self.xVel * get_frame_time()
         self.yPos += self.yVel * get_frame_time()
@@ -94,5 +147,15 @@ class Player:
             self.xVel = 0
 
     def draw(self):
-        draw_rectangle_rec(self.sprite, RED)
+        newWidth = self.baseWidth * self.state.recWidthModifier
+        newHeight = self.baseHeight * self.state.recHeightModifier
+        sprite = Rectangle(self.xPos, 
+                           self.yPos, 
+                           newWidth, 
+                           newHeight)
+
+        # Draw from the center of the rectangle, correcting for new height
+        origin = Vector2((newWidth - self.baseWidth) / 2, newHeight - self.baseHeight)
+        draw_rectangle_pro(sprite, origin, 0, RED)
+        # draw_rectangle_rec(sprite, RED)
 

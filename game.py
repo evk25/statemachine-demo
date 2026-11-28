@@ -75,16 +75,15 @@ def main() -> None:
         draw_rectangle(10, 10, 250, 133, fade(SKYBLUE, 0.5))
         draw_rectangle(10, 10, 250, 113, BLUE)
 
-        # draw_text("SCREEN AREA", 640, 10, 20, RED)
-
         draw_text("A / D to move player", 40, 40, 10, WHITE)
-        draw_text(str("Delta Time:" + str(get_frame_time())), 40, 50, 10, RAYWHITE)
+        draw_text(str("Delta Time: " + str(get_frame_time())), 40, 50, 10, RAYWHITE)
 
-        draw_text(str("X Pos:" + str(player.xPos)), 40, 60, 10, RAYWHITE)
-        draw_text(str("Y Pos:" + str(player.yPos)), 40, 70, 10, RAYWHITE)
+        draw_text(str("X Pos: " + str(player.xPos)), 40, 60, 10, RAYWHITE)
+        draw_text(str("Y Pos: " + str(player.yPos)), 40, 70, 10, RAYWHITE)
     
-        draw_text(str("X Vel:" + str(player.xVel)), 40, 90, 10, RAYWHITE)
-        draw_text(str("Y Vel:" + str(player.yVel)), 40, 100, 10, RAYWHITE)
+        draw_text(str("X Vel: " + str(player.xVel)), 40, 90, 10, RAYWHITE)
+        draw_text(str("Y Vel: " + str(player.yVel)), 40, 100, 10, RAYWHITE)
+        draw_text(str("Player State: " + player.state.title), 40, 110, 10, RAYWHITE)
 
         end_drawing()
 
