@@ -1,0 +1,74 @@
+name: "Test Arena"
+spawn:
+  x: 100
+  y: 280
+
+solids:
+  # Main floor
+  - x: -400
+    y: 320
+    width: 1800
+    height: 120
+    color: DARKGRAY
+
+  # Left boundary wall
+  - x: -400
+    y: -200
+    width: 40
+    height: 520
+    color: DARKGRAY
+
+  # Low step / ledge (basic jump & coyote time)
+  - x: 240
+    y: 270
+    width: 100
+    height: 50
+    color: GRAY
+
+  # Medium ledge
+  - x: 400
+    y: 220
+    width: 100
+    height: 100
+    color: GRAY
+
+  # Wall-jump / climb chimney (left wall + right wall)
+  - x: 600
+    y: 60
+    width: 32
+    height: 210
+    color: DARKGRAY
+
+  - x: 710
+    y: 20
+    width: 32
+    height: 300
+    color: DARKGRAY
+
+  # Elevated dash-gap platform
+  - x: 860
+    y: 180
+    width: 180
+    height: 24
+    color: GRAY
+
+  # High landing pad after dash
+  - x: 1140
+    y: 180
+    width: 160
+    height: 140
+    color: DARKGRAY
+
+jump_thrus:
+  # One-way platforms to test jumping up from below
+  - x: 260
+    y: 170
+    width: 100
+    height: 12
+    color: SKYBLUE
+
+  - x: 890
+    y: 100
+    width: 120
+    height: 12
+    color: SKYBLUE
