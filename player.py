@@ -7,6 +7,7 @@ from pyray import *
 
 from world import World
 from inputstate import InputState
+from hud.HUDModule import HUDModule
 
 JUMP_HEIGHT = 95.0
 TIME_TO_APEX = 0.30
@@ -146,6 +147,8 @@ class Player:
 
         self.coyote_timer: float = 0.0
 
+        
+
     def _on_collide_h(self, step: int) -> None:
         self.xVel = 0.0
         self.rem_x = 0.0
@@ -244,3 +247,21 @@ class Player:
         origin = Vector2((newWidth - self.baseWidth) / 2, newHeight - self.baseHeight)
         draw_rectangle_pro(sprite, origin, 0, RED)
         # draw_rectangle_rec(sprite, RED)
+
+
+class playerHUDModule(HUDModule):
+    def __init__(self, player: Player) -> None:
+        super().__init__(height=60)
+        self.player = player
+
+    def _draw(self, start_x: int, start_y: int) -> None:
+        # Background      
+        draw_rectangle(start_x, start_y, 250, self.height, fade(BLACK, 0.5))
+        # draw_rectangle(10, 10, 250, 133, RAYWHITE)
+
+        draw_text(str("X Pos: " + str(self.player.xPos)), start_x, start_y, 10, WHITE)
+        draw_text(str("Y Pos: " + str(self.player.yPos)), start_x, start_y + 10, 10, WHITE)
+
+        draw_text(str("X Vel: " + str(self.player.xVel)), start_x, start_y + 20, 10, WHITE)
+        draw_text(str("Y Vel: " + str(self.player.yVel)), start_x, start_y + 30, 10, WHITE)
+        draw_text(str("Player State: " + self.player.state.title), start_x, start_y + 50, 10, WHITE)

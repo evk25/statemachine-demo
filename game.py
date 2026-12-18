@@ -1,7 +1,8 @@
 from pyray import *
 
-from player import Player
+from player import Player, playerHUDModule
 from world import World
+from hud.hud import HUD, debugHUDModule
 
 
 class context:
@@ -12,6 +13,7 @@ class context:
 
 
 def main() -> None:
+    set_config_flags(ConfigFlags.FLAG_WINDOW_HIGHDPI | ConfigFlags.FLAG_WINDOW_RESIZABLE)
     init_window(context.screenWidth, context.screenHeight, context.windowName)
     set_target_fps(60)
 
@@ -26,6 +28,10 @@ def main() -> None:
         0,
         context.zoom,
     )
+
+    hud = HUD()
+    hud.add(debugHUDModule())
+    hud.add(playerHUDModule(player))
 
     while not window_should_close():
         # Game loop:
@@ -45,18 +51,7 @@ def main() -> None:
 
         end_mode_2d()
 
-        draw_rectangle(10, 10, 250, 133, fade(SKYBLUE, 0.5))
-        draw_rectangle(10, 10, 250, 113, BLUE)
-
-        draw_text("A / D to move player", 40, 40, 10, WHITE)
-        draw_text(str("Delta Time: " + str(get_frame_time())), 40, 50, 10, RAYWHITE)
-
-        draw_text(str("X Pos: " + str(player.xPos)), 40, 60, 10, RAYWHITE)
-        draw_text(str("Y Pos: " + str(player.yPos)), 40, 70, 10, RAYWHITE)
-
-        draw_text(str("X Vel: " + str(player.xVel)), 40, 90, 10, RAYWHITE)
-        draw_text(str("Y Vel: " + str(player.yVel)), 40, 100, 10, RAYWHITE)
-        draw_text(str("Player State: " + player.state.title), 40, 110, 10, RAYWHITE)
+        hud.draw()
 
         end_drawing()
 
