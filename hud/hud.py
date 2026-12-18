@@ -1,7 +1,7 @@
 from pyray import *
 
 from context import Context
-from player import Player
+from player.player import Player
 
 from hud.HUDModule import HUDModule
 

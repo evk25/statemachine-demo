@@ -2,7 +2,7 @@ from pyray import *
 
 from context import Context
 
-from player import Player, playerHUDModule
+from player.player import Player, playerHUDModule
 from world import World
 from hud.hud import HUD, debugHUDModule
 

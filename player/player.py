@@ -8,7 +8,7 @@ from pyray import *
 
 from context import Context
 from world import World
-from inputstate import InputState
+from player.inputstate import InputState
 from hud.HUDModule import HUDModule
 
 JUMP_HEIGHT = 95.0
@@ -56,74 +56,8 @@ class IdleState(PlayerState):
         self.title = "Idle"
 
     def getNextState(self) -> PlayerState:
-        if is_moving():
-            return WalkingState()
-        else:
-            return self
-
-
-class WalkingState(PlayerState):
-    def __init__(self) -> None:
-        super().__init__()
-        self.recWidthModifier = 1.0
-        self.recHeightModifier = 1.0
-
-        self.spriteCycleCount = 0
-        self.velocityModifer = 1.0
-
-        self.title = "Walking"
-
-    def getNextState(self) -> PlayerState:
-        if not is_moving():
-            return IdleState()
-        if is_sneaking():
-            return SneakingState()
-        if is_sprinting():
-            return SprintingState()
-        return self
-
-
-class SprintingState(PlayerState):
-    def __init__(self) -> None:
-        super().__init__()
-        self.recWidthModifier = 0.8
-        self.recHeightModifier = 1.2
-
-        self.spriteCycleCount = 0
-        self.velocityModifer = 1.5
-
-        self.title = "Sprinting"
-
-    def getNextState(self) -> PlayerState:
-        if not is_moving():
-            return IdleState()
-        if is_sprinting():
-            return self
-        if is_sneaking():
-            return SneakingState()
-        return WalkingState()
-
-
-class SneakingState(PlayerState):
-    def __init__(self) -> None:
-        super().__init__()
-        self.recWidthModifier = 1.2
-        self.recHeightModifier = 0.8
-
-        self.spriteCycleCount = 0
-        self.velocityModifer = 0.25
-
-        self.title = "Sneaking"
-
-    def getNextState(self) -> PlayerState:
-        if not is_moving():
-            return IdleState()
-        if is_sneaking():
-            return self
-        if is_sprinting():
-            return SprintingState()
-        return WalkingState()
-
+        return super().getNextState()
+    
 
 class Player:
     def __init__(self) -> None:
@@ -266,4 +200,3 @@ class playerHUDModule(HUDModule):
 
         draw_text(str("X Vel: " + str(self.player.xVel)), start_x, start_y + 48, Context.fontSize, WHITE)
         draw_text(str("Y Vel: " + str(self.player.yVel)), start_x, start_y + 72, Context.fontSize, WHITE)
-        draw_text(str("Player State: " + self.player.state.title), start_x, start_y + 96, Context.fontSize, WHITE)
