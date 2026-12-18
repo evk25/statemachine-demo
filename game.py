@@ -1,21 +1,17 @@
 from pyray import *
 
+from context import Context
+
 from player import Player, playerHUDModule
 from world import World
 from hud.hud import HUD, debugHUDModule
 
 
-class context:
-    screenWidth = 800
-    screenHeight = 450
-    zoom = 1.0
-    windowName = "Statemachine Demo Window"
-
-
 def main() -> None:
-    set_config_flags(ConfigFlags.FLAG_WINDOW_HIGHDPI | ConfigFlags.FLAG_WINDOW_RESIZABLE)
-    init_window(context.screenWidth, context.screenHeight, context.windowName)
-    set_target_fps(60)
+    set_config_flags(ConfigFlags.FLAG_WINDOW_HIGHDPI)
+    Context.dpiScale = get_window_scale_dpi()
+    init_window(Context.screenWidth, Context.screenHeight, Context.windowName)
+    set_target_fps(Context.targetFps)
 
     world = World.create_demo_level()
     player = Player()
@@ -26,7 +22,7 @@ def main() -> None:
         Vector2(get_render_width() / 2.0, get_render_height() / 2.0),
         Vector2(player.xPos + 20.0, player.yPos + 20.0),
         0,
-        context.zoom,
+        Context.zoom,
     )
 
     hud = HUD()

@@ -3,8 +3,10 @@ from __future__ import annotations
 import math
 
 from abc import ABC, abstractmethod
+
 from pyray import *
 
+from context import Context
 from world import World
 from inputstate import InputState
 from hud.HUDModule import HUDModule
@@ -251,17 +253,17 @@ class Player:
 
 class playerHUDModule(HUDModule):
     def __init__(self, player: Player) -> None:
-        super().__init__(height=60)
+        super().__init__(height=120)
         self.player = player
 
     def _draw(self, start_x: int, start_y: int) -> None:
         # Background      
-        draw_rectangle(start_x, start_y, 250, self.height, fade(BLACK, 0.5))
+        draw_rectangle(start_x - 1, start_y, 250, self.height, fade(BLACK, 0.5))
         # draw_rectangle(10, 10, 250, 133, RAYWHITE)
 
-        draw_text(str("X Pos: " + str(self.player.xPos)), start_x, start_y, 10, WHITE)
-        draw_text(str("Y Pos: " + str(self.player.yPos)), start_x, start_y + 10, 10, WHITE)
+        draw_text(str("X Pos: " + str(self.player.xPos)), start_x, start_y, Context.fontSize, WHITE)
+        draw_text(str("Y Pos: " + str(self.player.yPos)), start_x, start_y + 24, Context.fontSize, WHITE)
 
-        draw_text(str("X Vel: " + str(self.player.xVel)), start_x, start_y + 20, 10, WHITE)
-        draw_text(str("Y Vel: " + str(self.player.yVel)), start_x, start_y + 30, 10, WHITE)
-        draw_text(str("Player State: " + self.player.state.title), start_x, start_y + 50, 10, WHITE)
+        draw_text(str("X Vel: " + str(self.player.xVel)), start_x, start_y + 48, Context.fontSize, WHITE)
+        draw_text(str("Y Vel: " + str(self.player.yVel)), start_x, start_y + 72, Context.fontSize, WHITE)
+        draw_text(str("Player State: " + self.player.state.title), start_x, start_y + 96, Context.fontSize, WHITE)
